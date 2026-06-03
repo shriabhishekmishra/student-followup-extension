@@ -1,0 +1,715 @@
+{
+  "name": "Student Follow-up Automation - WORKING",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "student-followup",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "99f347ef-afe1-427d-9dec-568e3ab9f2eb",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        3808,
+        -976
+      ],
+      "webhookId": "student-followup"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"success\": true, \"message\": \"Email sent and follow-ups scheduled!\" }",
+        "options": {}
+      },
+      "id": "71e048d1-a8f3-419a-80ab-c5d5f39ee2ea",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        4000,
+        -1168
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "studentName",
+              "value": "={{ $json.body.studentName }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "studentEmail",
+              "value": "={{ $json.body.studentEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "phoneNumber",
+              "value": "={{ $json.body.phoneNumber }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "courseInterested",
+              "value": "={{ $json.body.courseInterested }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "counselorName",
+              "value": "={{ $json.body.counselorName }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "emailSubject",
+              "value": "={{ $json.body.emailSubject }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "emailBody",
+              "value": "={{ $json.body.emailBody }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "timestamp",
+              "value": "={{ $json.body.timestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7cf14679-f56d-44cd-9832-c6af1bc2ed2c",
+      "name": "Store Student Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        4000,
+        -976
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MrWmLfSAAjgKI6nrtAaWJz2ZvmEiOgqQDsvVGHkks9g",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student Name": "={{ $('Webhook').item.json.body.studentName }}",
+            "Student Email": "={{ $('Webhook').item.json.body.studentEmail }}",
+            "Phone Number": "={{ $('Webhook').item.json.body.phoneNumber }}",
+            "Course Interested": "={{ $('Webhook').item.json.body.courseInterested }}",
+            "Counselor Name": "={{ $('Webhook').item.json.body.counselorName }}",
+            "Initial Email Date": "={{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "Follow-up 1 Date": "={{ $now.plus({ days: 3 }).toFormat('yyyy-MM-dd') }}",
+            "Follow-up 2 Date": "={{ $now.plus({ days: 7 }).toFormat('yyyy-MM-dd') }}",
+            "Status": "Initial Email Sent",
+            "Timestamp": "={{ $json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Student Name",
+              "displayName": "Student Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Student Email",
+              "displayName": "Student Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course Interested",
+              "displayName": "Course Interested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Counselor Name",
+              "displayName": "Counselor Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Initial Email Date",
+              "displayName": "Initial Email Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up 1 Date",
+              "displayName": "Follow-up 1 Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up 2 Date",
+              "displayName": "Follow-up 2 Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "16a8279f-4d49-4979-8ad8-46a64e79ffb8",
+      "name": "Log to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        4208,
+        -976
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VznTyLeDDLCAtblt",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1fqJq0LTrqIvljNyw9Y3hxEMCRZrJD9A7",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "brochure"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4400,
+        -976
+      ],
+      "id": "e5c19d86-7e59-4d23-a11e-76c95258ff79",
+      "name": "Download Brochure",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cjOrWVjBPmjAyBN8",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.studentEmail }}",
+        "subject": "={{ $('Webhook').item.json.body.emailSubject }}",
+        "message": "==<div style=\"font-family: Arial, sans-serif; max-width: 600px; padding: 20px;\">\n<p>{{ $('Webhook').item.json.body.emailBody }}</p>\n<p><strong>📎 Course brochure is attached for your reference.</strong></p>\n<br>\n<hr style=\"border: 1px solid #eee;\">\n<p style=\"color: #888; font-size: 12px;\">This email was sent by {{ $json.counselorName }}. Reply to this email if you have any questions.</p>\n</div>",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "brochure"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4fe67c3c-d443-4acd-976d-1255aadb6b74",
+      "name": "Send Initial Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        4608,
+        -976
+      ],
+      "webhookId": "a6efc18e-c3cd-48a1-ab18-ef43d9de8dcf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "C92MJ5LY0lDkdHd6",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "id": "f86aa83b-46ec-441e-aac9-b3cb2a036386",
+      "name": "Wait 3 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        4800,
+        -976
+      ],
+      "webhookId": "wait3"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.studentEmail }}",
+        "subject": "={{ $('Webhook').item.json.body.emailSubject }}",
+        "message": "=Hi {{ $('Webhook').item.json.body.studentName }},\n\nI hope you received my previous email regarding \n{{ $('Webhook').item.json.body.courseInterested }}.\n\nI wanted to check if you had a chance to go through \nthe brochure I shared. Studying abroad is a big decision \nand I'd love to help make that journey easier for you!\n\nI'm available for a quick 10-minute call to answer any \nquestions you might have about:\n\n- Admission requirements\n- Scholarship opportunities  \n- Application deadlines\n- Cost of living abroad\n\nFeel free to reply to this email or call me directly.\nLooking forward to connecting with you!\n\nBest regards,\n{{ $('Webhook').item.json.body.counselorName }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": []
+          }
+        }
+      },
+      "id": "de68c3d7-0676-45e0-b756-aa891435e490",
+      "name": "Send Follow-up 1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        5008,
+        -976
+      ],
+      "webhookId": "08abda66-aca8-45dd-bc7d-e43520b42743",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "C92MJ5LY0lDkdHd6",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 4,
+        "unit": "minutes"
+      },
+      "id": "6c93936d-cc81-4462-b874-17a80154b8c4",
+      "name": "Wait 4 More Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        5200,
+        -976
+      ],
+      "webhookId": "wait4"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.studentEmail }}",
+        "subject": "=Last follow up — {{ $('Webhook').item.json.body.courseInterested }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 600px; padding: 20px;\">\n<p>Hi <strong>{{ $('Webhook').item.json.body.studentName }}</strong>,</p>\n\n<p>This is my final follow-up regarding \n<strong>{{ $('Webhook').item.json.body.courseInterested }}</strong>.</p>\n\n<p>I completely understand if you're busy or exploring \nother options — that's absolutely fine! 😊</p>\n\n<p>If you ever decide to explore studying abroad, \ndon't hesitate to reach out. We'd love to help!</p>\n\n<p>Best wishes,<br>\n<strong>{{ $('Webhook').item.json.body.counselorName }}</strong></p>\n\n<hr style=\"border: 1px solid #eee;\">\n<p style=\"color: #888; font-size: 11px;\">\nThis is the final automated follow-up. \nYou will not receive any more emails from us.\n</p>\n</div>",
+        "options": {}
+      },
+      "id": "4fc64253-08bb-4e44-8323-dd1211db39b5",
+      "name": "Send Follow-up 2",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        5408,
+        -976
+      ],
+      "webhookId": "e05455dd-129e-488e-82d1-f841095142d5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "C92MJ5LY0lDkdHd6",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1MrWmLfSAAjgKI6nrtAaWJz2ZvmEiOgqQDsvVGHkks9g",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "All Follow-ups Completed",
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "Student Email"
+          ],
+          "schema": [
+            {
+              "id": "Student Name",
+              "displayName": "Student Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Student Email",
+              "displayName": "Student Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Course Interested",
+              "displayName": "Course Interested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Counselor Name",
+              "displayName": "Counselor Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Initial Email Date",
+              "displayName": "Initial Email Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Follow-up 1 Date",
+              "displayName": "Follow-up 1 Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Follow-up 2 Date",
+              "displayName": "Follow-up 2 Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "db978d2a-5439-4240-ba93-d42e1b5c18a2",
+      "name": "Update Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        5600,
+        -976
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VznTyLeDDLCAtblt",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "kyahaibhai.app.n8n.cloud",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+            "content-length": "626",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "en-US,en;q=0.9",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2401:4900:51ec:89c0:dc5c:24a7:e78b:2452",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "IN",
+            "cf-ray": "a05d1bc11cdc7fe3-MAA",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "cookie": "_fbp=fb.1.1780218994505.850644974355947470; _ga=GA1.1.684918354.1780218995; rl_page_init_referrer=RudderEncrypt%3AU2FsdGVkX1%2BLDMsqgSWvcpfyB49DyP6ISGljCjwNXNQ%3D; _gcl_au=1.1.539381937.1780412784; _ga_0SC4FF2FH9=GS2.1.s1780411253$o2$g1$t1780412840$j4$l0$h0; rl_anonymous_id=RudderEncrypt%3AU2FsdGVkX19stf4itmoNLkYCLtafZbVaQQN98ADSn6lPNDv2nkiJya1Ofb8AfZP2Gvg9BMWd809s%2BMW%2FRC0ffQ%3D%3D; rl_user_id=RudderEncrypt%3AU2FsdGVkX1%2Bqg1FOvZm54GdG4zCl5atE0QDJ6F7jCzaZJ44clDvbO19Nr3CNJFb%2FgCnYNQ2ICghbA5UegnO2uFX8QxsZ8%2BdJ%2F7QbNszjNPkhdYTeEoZdDZ1bleklvfXnznu3ZEbo9auZQKHUR3sAnkwqCS4jfUZrf1QT%2BPivbcY%3D; rl_trait=RudderEncrypt%3AU2FsdGVkX1%2FIy%2B4exTtEmb62mcBvBAzEX7UEFlZD1Qahw5dvPuyDZWIb6%2BNgGQLZ6v7aPzycuTHclJcnT4DaJ1xGQ8WEEIjJ5OwRTNiRKNN0E1uuY9lZ1i%2B9Kdnzqep2QnsDoaIMrh0xvbl%2BkIO92hTxBX6YP586zKAH8nDOAAlf8rjuF5N4pC7TJtjCTsB1hFjhvLgl8NlVlqMmj4JK0eG%2BK1i%2FUZv3RQRmXgYEkM8%3D; n8n_anonymous_id=8caf73c3-042b-4182-a300-bbf917f23add; rl_session=RudderEncrypt%3AU2FsdGVkX1%2B2D240NkspqB3E8FsduV%2FB1cbQtD6VxCLzMDiYPkosL6vt7LLa9NTy%2ByZTxGHhC1qgMExyTN8REyRoUHCMrWByyA%2FJbWcr2OrR%2BpskVMo2ky4mgB%2FxvRzjLpU6qOVi7arP5Bb3ud8SLA%3D%3D; ph_phc_kMstNfAgBcBkWSh6KdsgN09heqqNe5VNmalHP1Ni9Q4_posthog=%7B%22%24device_id%22%3A%22019e88e0-960e-76df-8b10-72bdb4e8598e%22%2C%22distinct_id%22%3A%222034224a9bd171ae5e64cc782a4aff70cfe88a4074cf38479a819e60534a1ede%23dbb6b2fa-faa6-400a-870e-d29e3f4c7c78%22%2C%22%24sesid%22%3A%5B1780473020745%2C%22019e8c2e-88f0-7f7c-a338-9580e36a8975%22%2C1780468320496%5D%2C%22%24epp%22%3Atrue%2C%22%24initial_person_info%22%3A%7B%22r%22%3A%22%24direct%22%2C%22u%22%3A%22https%3A%2F%2Fkyahaibhai.app.n8n.cloud%2F%22%7D%2C%22%24user_state%22%3A%22identified%22%7D",
+            "origin": "chrome-extension://kjjbdlmejginbiijhgjjalpnfjpicnin",
+            "priority": "u=1, i",
+            "sec-ch-ua": "\"Chromium\";v=\"148\", \"Google Chrome\";v=\"148\", \"Not/A)Brand\";v=\"99\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "none",
+            "sec-fetch-storage-access": "active",
+            "x-forwarded-for": "2401:4900:51ec:89c0:dc5c:24a7:e78b:2452, 172.69.122.185",
+            "x-forwarded-host": "kyahaibhai.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-swc-7-6c7676c857-tk4tz",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2401:4900:51ec:89c0:dc5c:24a7:e78b:2452"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "studentName": "fsdfds",
+            "studentEmail": "abhram333@gmail.com",
+            "phoneNumber": "7418529630",
+            "courseInterested": "cvb",
+            "counselorName": "Vineet",
+            "emailSubject": "Following up on your course inquiry",
+            "emailBody": "Hi fsdfds,\n\nI tried reaching you via call and WhatsApp but couldn't connect. I'm attaching our course brochure for your reference.\n\nPlease feel free to reach out if you have any questions!\n\nBest regards,\nVineet",
+            "attachBrochure": true,
+            "brochureUrl": "https://drive.google.com/uc?export=download&id=1fqJq0LTrqIvljNyw9Y3hxEMCRZrJD9A7",
+            "timestamp": "2026-06-03T07:50:42.269Z",
+            "counselorEmail": "counselor@yourcompany.com"
+          },
+          "webhookUrl": "https://kyahaibhai.app.n8n.cloud/webhook/student-followup",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Store Student Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Student Data": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Download Brochure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Brochure": {
+      "main": [
+        [
+          {
+            "node": "Send Initial Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Initial Email": {
+      "main": [
+        [
+          {
+            "node": "Wait 3 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 3 Days": {
+      "main": [
+        [
+          {
+            "node": "Send Follow-up 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Follow-up 1": {
+      "main": [
+        [
+          {
+            "node": "Wait 4 More Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 4 More Days": {
+      "main": [
+        [
+          {
+            "node": "Send Follow-up 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Follow-up 2": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9c93e6f4-fda3-4704-b6f5-982a8b1fa4e1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2034224a9bd171ae5e64cc782a4aff70cfe88a4074cf38479a819e60534a1ede"
+  },
+  "id": "SSaHZYzwySC93SWL",
+  "tags": []
+}
